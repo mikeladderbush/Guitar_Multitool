@@ -1,6 +1,12 @@
 #ifndef CORE_HEADER_H
 #define CORE_HEADER_H
 
+#include <stdint.h>
+
+extern uint8_t frame_buffer[384];
+extern uint8_t exit_prog;
+extern uint8_t prev_button3;
+
 /*
 *********************************************************************************************
 
@@ -22,8 +28,21 @@ void draw_string(char characters[], uint8_t x, uint8_t y);
 *********************************************************************************************
 */
 typedef enum { A, A_SHARP, B_FLAT, B, C, C_SHARP, D_FLAT, D, D_SHARP, E_FLAT, E, F, F_SHARP, G_FLAT, G} NOTES;
-const char *note_names[15] = {"A", "A#", "Bb", "B", "C", "C#", "Db", "D", "D#", "Eb", "E", "F", "F#", "Gb", "G"};
+extern const char *note_names[15];
 const char* enum_to_string(NOTES note);
 NOTES generate_note();
+
+typedef struct {
+
+    uint8_t note_speed;
+    uint8_t prog_speed;
+    uint8_t chords_per_prog;
+
+} Settings;
+
+
+void note_test(Settings* settings);
+void chord_progression(Settings* settings);
+void set_settings(Settings* settings);
 
 #endif

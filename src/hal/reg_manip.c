@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <stddef.h>
 
 #include "reg_manip.h"
 
@@ -174,13 +175,13 @@ void init_display_conn(){
     I2C_CR1_REG |= (0b1u << 0); // Enable PE
     I2C_CR2_REG = 
                     (0x3C << 1) // Set CR2 Slave Address
-                |   (0b1u << 10) // Set to read
-                |   (0b11111111u << 16) // Set NBYTES for init check
+                |   (0b0u << 10) // Set to write
+                |   (0x5u << 16) // Set NBYTES for init check
                 |   (0b1u << 25) // Auto-end to 1
                 |   (0b1u << 13); // Start
 
     const uint8_t init_bytes[] = { 0x00, 0x8D, 0x14, 0xAF, 0xA5 };
-    for (int i = 0; i < sizeof(init_bytes); i++){
+    for (size_t i = 0; i < sizeof(init_bytes); i++){
         while ((I2C_ISR_REG >> 0 & 0b1u) == 0){} 
         // See documentation above for charge pump explanation.
         I2C_TXDR_REG = init_bytes[i];

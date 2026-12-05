@@ -11,6 +11,7 @@
 *********************************************************************************************
 */
 void set_pixel(uint8_t x, uint8_t y, uint8_t on){
+    (void) x; (void) y; (void) on;
     // TODO: Add gates for out of bounds/incorrect params
     // TODO: Adds a pixel with from 6,64 to the frame buffer.
 }
@@ -24,10 +25,12 @@ void clear_buffer(){
 }
 
 void draw_char(uint8_t char_num, uint8_t x, uint8_t y){
+    (void) char_num; (void) x; (void) y;
     // TODO: uses set_pixel() in a loop
 }
 
 void draw_string(char characters[], uint8_t x, uint8_t y){
+    (void) characters; (void) x; (void) y;
     // TODO: Loop over characters using draw_char for each.
 }
 
@@ -39,7 +42,6 @@ void draw_string(char characters[], uint8_t x, uint8_t y){
 
 *********************************************************************************************
 */
-typedef enum { A, A_SHARP, B_FLAT, B, C, C_SHARP, D_FLAT, D, D_SHARP, E_FLAT, E, F, F_SHARP, G_FLAT, G} NOTES;
 const char *note_names[15] = {"A", "A#", "Bb", "B", "C", "C#", "Db", "D", "D#", "Eb", "E", "F", "F#", "Gb", "G"};
 const char* enum_to_string(NOTES note){
     return note_names[note];
@@ -56,15 +58,9 @@ NOTES generate_note(){
 
 *********************************************************************************************
 */
-typedef struct {
-
-    uint8_t note_speed;
-    uint8_t prog_speed;
-    uint8_t chords_per_prog;
-
-} Settings;
 
 void note_test(Settings* settings){
+    (void)settings;
     NOTES note;
     const char* note_string;
 
@@ -77,6 +73,7 @@ void note_test(Settings* settings){
 
         note = generate_note();
         note_string = enum_to_string(note);
+        (void) note_string;
         // TODO: draw_string(note_string, x, y)
 
         if(exit_prog == 1){
@@ -95,7 +92,9 @@ void chord_progression(Settings* settings){
         prev_button3 = now_button3;
 
         uint8_t speed = settings->prog_speed;
-        uint8_t progression_length = rng_next() % settings->chords_per_prog;
+        uint8_t progression_length = (uint8_t)(rng_next() % settings->chords_per_prog);
+        (void)speed;
+        (void)progression_length;
 
         while(exit_prog != 1){
             if (now_button3 == 0 && prev_button3 == 1){
@@ -113,6 +112,7 @@ void chord_progression(Settings* settings){
 }
 
 void set_settings(Settings* settings){ 
+    (void)settings;
     for (;;){
         uint8_t now_button3 = check_button(2);
         if (now_button3 == 0 && prev_button3 == 1){

@@ -1,6 +1,10 @@
 #ifndef REG_MANIP_HEADER_H
 #define REG_MANIP_HEADER_H
 
+#include <stdint.h>
+
+extern uint32_t rng_state;
+
 /*
 *********************************************************************************************
 
@@ -42,3 +46,5 @@ void init_display_conn();
 *********************************************************************************************
 */
 uint8_t check_button(uint8_t button_num);
+
+#endif

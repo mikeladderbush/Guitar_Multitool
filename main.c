@@ -1,5 +1,6 @@
 #include <stdint.h>
 #include "core.h"
+#include "reg_manip.h"
 
 uint8_t cursor = 0; // Initial cursor state.
 uint8_t selection = 0; // Selection boolean.
@@ -18,7 +19,8 @@ int main(void){
     init_buttons();
     init_display_conn();
     seed_rng();
-    Settings* settings;
+    Settings settings_storage = { .note_speed = 1, .prog_speed = 1, .chords_per_prog = 4};
+    Settings* settings = &settings_storage;
 
     for(;;){
         uint8_t now_button1 = check_button(0);

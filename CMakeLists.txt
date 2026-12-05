@@ -7,7 +7,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 
 SET(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin)
 
-add_compile_options(GtrMt PRIVATE -Wall -Wextra -Wconversion -Werror -O0 -g3)
+add_compile_options(-Wall -Wextra -Wconversion -Werror -O0 -g3)
 
 add_subdirectory(src)
 
