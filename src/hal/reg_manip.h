@@ -2,6 +2,7 @@
 #define REG_MANIP_HEADER_H
 
 #include <stdint.h>
+#include <stddef.h>
 
 extern uint32_t rng_state;
 
@@ -35,7 +36,10 @@ uint32_t rng_next(void);
 
 *********************************************************************************************
 */
+void start_disp_comm(uint8_t size);
+void send_bytes(uint8_t size, const uint8_t bytes[]);
 void init_display_conn();
+void init_display_test();
 
 
 /*

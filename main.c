@@ -18,6 +18,7 @@ int main(void){
 
     init_buttons();
     init_display_conn();
+    init_display_test();
     seed_rng();
     Settings settings_storage = { .note_speed = 1, .prog_speed = 1, .chords_per_prog = 4};
     Settings* settings = &settings_storage;

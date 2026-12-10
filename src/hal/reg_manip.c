@@ -1,6 +1,3 @@
-#include <stdint.h>
-#include <stddef.h>
-
 #include "reg_manip.h"
 
 #define RCC_IOPENR_REG (*(volatile uint32_t*)0x40021034)
@@ -147,6 +144,28 @@ uint32_t rng_next(void) {
 
 *********************************************************************************************
 */
+void start_disp_comm(uint8_t msg_size){
+
+    I2C_CR1_REG |= (0b1u << 0); // Enable PE
+    I2C_CR2_REG = 
+                    (0x3C << 1) // Set CR2 Slave Address
+                |   (0b0u << 10) // Set to write
+                |   (msg_size << 16) // Set NBYTES for init check
+                |   (0b1u << 25) // Auto-end to 1
+                |   (0b1u << 13); // Start
+
+}
+
+void send_bytes(uint8_t arr_size, const uint8_t bytes[]){
+
+    start_disp_comm(arr_size);
+    for(uint8_t i = 0; i < arr_size; i++){
+        while ((I2C_ISR_REG >> 0 & 0b1u) == 0){}
+        I2C_TXDR_REG = bytes[i];
+    }
+
+}
+
 void init_display_conn(){
 
     RCC_APBENR1_REG |= (0b1u << 21); // Set I2C clock on
@@ -172,20 +191,14 @@ void init_display_conn(){
     GPIOB_MODER_REG |= (0b10u << 12); // Alt for PB6
     GPIOB_MODER_REG |= (0b10u << 18); // Alt for PB9
 
-    I2C_CR1_REG |= (0b1u << 0); // Enable PE
-    I2C_CR2_REG = 
-                    (0x3C << 1) // Set CR2 Slave Address
-                |   (0b0u << 10) // Set to write
-                |   (0x5u << 16) // Set NBYTES for init check
-                |   (0b1u << 25) // Auto-end to 1
-                |   (0b1u << 13); // Start
+}
 
+void init_display_test(){
+
+    init_display_conn();
     const uint8_t init_bytes[] = { 0x00, 0x8D, 0x14, 0xAF, 0xA5 };
-    for (size_t i = 0; i < sizeof(init_bytes); i++){
-        while ((I2C_ISR_REG >> 0 & 0b1u) == 0){} 
-        // See documentation above for charge pump explanation.
-        I2C_TXDR_REG = init_bytes[i];
-    }
+    uint8_t arr_size = sizeof(init_bytes);
+    send_bytes(arr_size, init_bytes);
 
 }
 

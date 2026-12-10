@@ -2,6 +2,7 @@
 #define CORE_HEADER_H
 
 #include <stdint.h>
+#include <stdlib.h>
 
 extern uint8_t frame_buffer[384];
 extern uint8_t exit_prog;

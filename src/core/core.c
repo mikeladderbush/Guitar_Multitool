@@ -1,5 +1,3 @@
-#include <stdlib.h>
-
 #include "core.h"
 #include "reg_manip.h"
 
@@ -18,6 +16,24 @@ void set_pixel(uint8_t x, uint8_t y, uint8_t on){
 
 void flush_buffer(){
     // TODO: push buffer to the I2C
+    const uint8_t start_bytes[] = { 0x00, 0x8D, 0x14, 0xAF, 0xA4 }; 
+    uint8_t size = sizeof(start_bytes);
+    send_bytes(size, start_bytes);
+
+    for (uint8_t page = 0; page < 6; page++){
+        const uint8_t addr_bytes[] = { 0x00, (uint8_t)(0xB0 | page), 0x00, 0x12 };
+        uint8_t addr_size = sizeof(addr_bytes);
+        send_bytes(addr_size, addr_bytes);
+
+        uint8_t page_data[65];
+        page_data[0] = 0x40;
+        for (uint8_t col = 0; col < 64; col++){
+            page_data[1 + col] = frame_buffer[page * 64 + col];
+        }
+        uint8_t page_data_size = sizeof(page_data);
+        send_bytes(page_data_size, page_data);
+    }
+
 }
 
 void clear_buffer(){
